@@ -1,6 +1,6 @@
 # Open Attribution — Agent Instructions
 
-This repository is **Open Attribution** (a free, self-hosted Triple Whale alternative on port `8102`).
+This repository is **Open Attribution** (a free, self-hosted profit & attribution tracker on port `8102`).
 
 ## Quick Start for Coding Agents (Claude Code / Cursor / Antigravity)
 1. **Read [`SKILL.md`](SKILL.md)** first for the complete REST API, `.env` keys, and operator workflows.

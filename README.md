@@ -1,6 +1,6 @@
-# Open Attribution — Free Self-Hosted Triple Whale Alternative
+# Open Attribution — Free Self-Hosted Profit & Attribution Tracking
 
-Stop paying **$300+/mo** for Triple Whale, Lifetimely, and server-side CAPI SaaS tools just to see your true daily profit, MER, cohort LTV, and first-party attribution.
+Stop paying **$300+/mo** for profit-dashboard, LTV, and server-side CAPI SaaS tools just to see your true daily profit, MER, cohort LTV, and first-party attribution.
 
 **Open Attribution** is a free, open-source, obsidian dark-mode DTC profit, attribution, and server-side Meta CAPI stack built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)**. Run it locally on your own Mac/PC (or self-host via Docker) for **$0/mo** — powered by DuckDB, FastAPI, plain SQL models, and React, with a deterministic 180-day seeded demo dataset ready on first boot.
 

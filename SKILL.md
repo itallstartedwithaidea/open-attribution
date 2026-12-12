@@ -1,6 +1,6 @@
 ---
 name: open-attribution
-description: Operate Open Attribution (free self-hosted Triple Whale alternative) — boot the local dashboard, connect Shopify/Meta/Google/TikTok accounts, pull true P&L, MER/aMER, multi-model attribution, cohort LTV, edit SKU COGS & fixed costs, test Meta CAPI, export CSVs, and manage demo vs. live mode.
+description: Operate Open Attribution (free self-hosted profit & attribution tracker) — boot the local dashboard, connect Shopify/Meta/Google/TikTok accounts, pull true P&L, MER/aMER, multi-model attribution, cohort LTV, edit SKU COGS & fixed costs, test Meta CAPI, export CSVs, and manage demo vs. live mode.
 ---
 
 # Open Attribution — Operator Skill
