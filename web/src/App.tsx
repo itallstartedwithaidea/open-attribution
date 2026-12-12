@@ -26,7 +26,7 @@ import { SummaryView } from "./views/SummaryView";
 type TabId = "summary" | "pnl" | "attribution" | "cohorts" | "capi" | "cogs" | "settings";
 type PresetId = "7d" | "14d" | "30d" | "90d" | "180d" | "mtd" | "custom";
 
-const THEME_STORAGE_KEY = "oa_theme";
+const THEME_STORAGE_KEY = "ftw_theme";
 
 function getInitialDark(): boolean {
   try {
@@ -155,33 +155,32 @@ export default function App() {
   const showDateFilter = tab === "summary" || tab === "pnl" || tab === "attribution";
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#fafafa] dark:bg-[#0b0b0f] text-zinc-900 dark:text-zinc-100">
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#fafafa] dark:bg-transparent text-zinc-900 dark:text-zinc-100">
       {/* Sidebar */}
-      <aside className="w-full md:w-60 shrink-0 border-b md:border-b-0 md:border-r border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0f0f15] flex flex-col">
+      <aside className="w-full md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0a0b12]/80 dark:backdrop-blur-xl flex flex-col">
         <div className="px-4 py-4 border-b border-zinc-200 dark:border-white/[0.07]">
-          <div className="flex items-center justify-between mb-2">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-indigo-600 dark:text-indigo-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-              AI Commerce
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-lg shadow-violet-500/25 ring-1 ring-white/15">
+              <Activity className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-900 dark:text-white leading-none">
+                AI COMMERCE
+              </div>
+              <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-1 truncate">
+                Open Attribution
+              </div>
+            </div>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center rounded-md bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 ring-1 ring-emerald-500/25">
+              $0/MO OPEN SOURCE
             </span>
             {isDemo && (
-              <span className="inline-flex items-center rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300">
+              <span className="inline-flex items-center rounded-md ring-1 ring-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300">
                 DEMO DATA
               </span>
             )}
-          </div>
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm ring-1 ring-white/10">
-              <Activity className="h-4 w-4" />
-            </div>
-            <div>
-              <div className="text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
-                Open Attribution
-              </div>
-              <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Profit · MER · CAPI
-              </div>
-            </div>
           </div>
         </div>
 
@@ -194,9 +193,9 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                className={`flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium transition-all ${
                   active
-                    ? "bg-indigo-600 text-white shadow-sm dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-1 dark:ring-indigo-500/30"
+                    ? "bg-gradient-to-r from-violet-500/20 to-indigo-500/10 text-violet-700 dark:text-violet-300 ring-1 ring-violet-500/30 shadow-sm"
                     : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.04] hover:text-zinc-900 dark:hover:text-zinc-100"
                 }`}
               >
@@ -266,7 +265,7 @@ export default function App() {
         )}
 
         {/* Header Bar */}
-        <header className="sticky top-0 z-20 border-b border-zinc-200 dark:border-white/[0.07] bg-white/90 dark:bg-[#0b0b0f]/90 backdrop-blur px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <header className="sticky top-0 z-20 border-b border-zinc-200 dark:border-white/[0.07] bg-white/90 dark:bg-[#06070c]/80 backdrop-blur-xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div>
               <div className="flex items-center gap-2">
@@ -401,8 +400,8 @@ export default function App() {
           {tab === "settings" && <SettingsView onMutated={triggerRefresh} />}
         </main>
 
-        {/* Global Footer CTA */}
-        <footer className="border-t border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0f0f15] px-4 sm:px-6 py-3 flex items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+        {/* Mobile / Compact Footer CTA */}
+        <footer className="md:hidden border-t border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0f0f15] px-4 py-3 flex items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
           <span>Open Attribution · Self-Hosted</span>
           <a
             href="https://ai-commerce-community.up.railway.app"

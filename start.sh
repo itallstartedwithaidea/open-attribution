@@ -47,19 +47,17 @@ if [ "${port_in_use}" -eq 1 ]; then
 fi
 
 # 4. Ensure Python virtual environment & dependencies via uv
-if [ ! -d ".venv" ]; then
-  echo "==> Creating Python virtual environment and syncing dependencies..."
+if [ ! -d ".venv" ] || ! .venv/bin/python -c "import fastapi, duckdb, dlt, uvicorn" >/dev/null 2>&1; then
+  if ! command -v uv >/dev/null 2>&1; then
+    echo "❌ 'uv' is required to install Python dependencies." >&2
+    echo "   Install it via: curl -LsSf https://astral.sh/uv/install.sh | sh" >&2
+    exit 1
+  fi
+  echo "==> Syncing Python virtual environment and dependencies with uv..."
   if [ -f "uv.lock" ]; then
-    uv sync
+    uv sync --frozen || uv sync
   else
     uv venv --python 3.13
-    uv pip install -e ".[dev]"
-  fi
-elif ! .venv/bin/python -c "import fastapi, duckdb, dlt, uvicorn" >/dev/null 2>&1; then
-  echo "==> Installing Python dependencies..."
-  if [ -f "uv.lock" ]; then
-    uv sync
-  else
     uv pip install -e ".[dev]"
   fi
 fi

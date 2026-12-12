@@ -473,7 +473,7 @@ wheels = [
 ]
 
 [[package]]
-name = "open-triple-whale"
+name = "open-attribution"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

@@ -35,7 +35,8 @@ WITH event_classified AS (
                  OR LOWER(COALESCE(e.utm_source, '')) IN ('klaviyo', 'email', 'sms', 'attentive') THEN 'email'
             WHEN LOWER(COALESCE(e.referrer, '')) LIKE '%google.%'
                  OR LOWER(COALESCE(e.referrer, '')) LIKE '%bing.%' THEN 'organic'
-            WHEN COALESCE(e.referrer, '') <> '' THEN 'referral'
+            WHEN COALESCE(e.referrer, '') <> ''
+                 AND LOWER(COALESCE(e.referrer, '')) NOT LIKE '%aurelia%' THEN 'referral'
             ELSE 'direct'
         END AS channel
     FROM pixel_events e

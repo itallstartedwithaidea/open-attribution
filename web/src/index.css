@@ -7,29 +7,60 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     color-scheme: light;
   }
+
   html.dark {
     color-scheme: dark;
   }
+
   body {
     font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 200ms ease, color 200ms ease;
   }
-  .tabular-nums {
+
+  html.dark body {
+    background-color: #06070c;
+    background-image: radial-gradient(
+      ellipse 80% 40% at 50% -10%,
+      rgba(124, 92, 255, 0.12),
+      transparent
+    );
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  .tabular-nums,
+  table td,
+  table th {
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Subtle obsidian scrollbars for wide financial tables */
+/* AI Commerce Obsidian Pro — glassmorphic card polish */
+.dark .obsidian-card,
+.dark [class*="rounded-xl"][class*="border"],
+.dark [class*="rounded-2xl"][class*="border"] {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px -12px rgba(0, 0, 0, 0.65);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+/* Sleek Obsidian Pro scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.3);
+  background: rgba(113, 113, 122, 0.28);
   border-radius: 9999px;
 }
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(113, 113, 122, 0.55);
+  background: rgba(124, 92, 255, 0.45);
 }

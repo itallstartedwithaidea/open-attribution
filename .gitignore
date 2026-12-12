@@ -4,8 +4,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 node_modules/
+web/node_modules/
 web/dist/
 data/*.duckdb*
+*.db
 .env
 .DS_Store
 *.log
