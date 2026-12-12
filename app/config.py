@@ -1,4 +1,4 @@
-"""Configuration and environment management for Open Triple Whale."""
+"""Configuration and environment management for Open Attribution."""
 
 from __future__ import annotations
 
@@ -407,7 +407,7 @@ class Settings:
             saved_keys.append(key)
 
         lines = [
-            "# Local configuration for Open Triple Whale (auto-managed by Settings UI)",
+            "# Local configuration for Open Attribution (auto-managed by Settings UI)",
         ]
         for k, v in sorted(existing.items()):
             safe_v = v.replace("\n", "").replace("\r", "")

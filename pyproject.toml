@@ -1,7 +1,7 @@
 [project]
-name = "open-triple-whale"
+name = "open-attribution"
 version = "0.1.0"
-description = "Open Triple Whale — Free Self-Hosted DTC Profit, MER, Cohort LTV, First-Party Attribution & Meta CAPI"
+description = "Open Attribution — Free Self-Hosted DTC Profit, MER, Cohort LTV, First-Party Attribution & Meta CAPI"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

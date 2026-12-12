@@ -1,4 +1,4 @@
-"""FastAPI backend for Open Triple Whale — Profit, MER, Cohort LTV, Attribution & Meta CAPI."""
+"""FastAPI backend for Open Attribution — Profit, MER, Cohort LTV, Attribution & Meta CAPI."""
 
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Open Triple Whale — Profit, MER & Attribution",
+    title="Open Attribution — Profit, MER & Attribution",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -583,7 +583,7 @@ def health() -> dict[str, Any]:
     return {
         "status": "ok",
         "mode": _current_mode(),
-        "brand_name": db.get_meta("brand_name", "Open Triple Whale"),
+        "brand_name": db.get_meta("brand_name", "Open Attribution"),
         "database": "duckdb",
         "counts": {k: int(v or 0) for k, v in counts.items()},
         "date_bounds": {
@@ -1611,7 +1611,7 @@ def serve_spa(full_path: str):
     return JSONResponse(
         status_code=200,
         content={
-            "message": "Open Triple Whale API is running. Build frontend with `cd web && npm install && npm run build`.",
+            "message": "Open Attribution API is running. Build frontend with `cd web && npm install && npm run build`.",
             "health": "/api/health",
         },
     )

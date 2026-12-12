@@ -1,8 +1,8 @@
-# Open Triple Whale — Free Self-Hosted Triple Whale Alternative
+# Open Attribution — Free Self-Hosted Triple Whale Alternative
 
 Stop paying **$300+/mo** for Triple Whale, Lifetimely, and server-side CAPI SaaS tools just to see your true daily profit, MER, cohort LTV, and first-party attribution.
 
-**Open Triple Whale** is a free, open-source, obsidian dark-mode DTC profit, attribution, and server-side Meta CAPI stack built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)**. Run it locally on your own Mac/PC (or self-host via Docker) for **$0/mo** — powered by DuckDB, FastAPI, plain SQL models, and React, with a deterministic 180-day seeded demo dataset ready on first boot.
+**Open Attribution** is a free, open-source, obsidian dark-mode DTC profit, attribution, and server-side Meta CAPI stack built by the **[AI Commerce Community](https://ai-commerce-community.up.railway.app)**. Run it locally on your own Mac/PC (or self-host via Docker) for **$0/mo** — powered by DuckDB, FastAPI, plain SQL models, and React, with a deterministic 180-day seeded demo dataset ready on first boot.
 
 ---
 
@@ -22,7 +22,7 @@ Stop paying **$300+/mo** for Triple Whale, Lifetimely, and server-side CAPI SaaS
 
 Paste this single sentence into **Claude Code**, **Antigravity**, or **Cursor**:
 
-> *"Clone `https://github.com/utopis/open-triple-whale`, run `./start.sh`, wait until `http://localhost:8102/api/health` responds OK, and give me the local URL so I can open the dashboard."*
+> *"Clone `https://github.com/utopis/open-attribution`, run `./start.sh`, wait until `http://localhost:8102/api/health` responds OK, and give me the local URL so I can open the dashboard."*
 
 ---
 
@@ -31,8 +31,8 @@ Paste this single sentence into **Claude Code**, **Antigravity**, or **Cursor**:
 Requires Python 3.13+, [`uv`](https://docs.astral.sh/uv/), and Node.js 20+ (only needed on first run to compile the React UI).
 
 ```bash
-git clone https://github.com/utopis/open-triple-whale.git
-cd open-triple-whale
+git clone https://github.com/utopis/open-attribution.git
+cd open-attribution
 ./start.sh
 ```
 
@@ -45,8 +45,8 @@ Then open **`http://localhost:8102`** in your browser.
 ## Option 3 · Docker
 
 ```bash
-git clone https://github.com/utopis/open-triple-whale.git
-cd open-triple-whale
+git clone https://github.com/utopis/open-attribution.git
+cd open-attribution
 docker compose up -d --build
 ```
 
@@ -56,7 +56,7 @@ Then open **`http://localhost:8102`**. Your local DuckDB warehouse persists in `
 
 ## Connecting Live Data
 
-By default, Open Triple Whale starts in **Demo Mode** with a deterministic 180-day sample DTC dataset (`Aurelia Fine Jewelry & Beauty (Demo)`). To connect your real store and ad accounts, copy `.env.example` to `.env` and fill in your keys — or enter them directly on the **Settings** tab in the UI (secrets are saved locally to `.env` and masked on read) — then click **Run Live Sync**.
+By default, Open Attribution starts in **Demo Mode** with a deterministic 180-day sample DTC dataset (`Aurelia Fine Jewelry & Beauty (Demo)`). To connect your real store and ad accounts, copy `.env.example` to `.env` and fill in your keys — or enter them directly on the **Settings** tab in the UI (secrets are saved locally to `.env` and masked on read) — then click **Run Live Sync**.
 
 | `.env` Key | Required For | Where to Get It |
 |---|---|---|

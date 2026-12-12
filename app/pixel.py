@@ -6,7 +6,7 @@ from __future__ import annotations
 def render_pixel_js(endpoint_base: str = "") -> str:
     """Return lightweight, self-hosted first-party JS pixel served at GET /pixel.js."""
     base = endpoint_base.rstrip("/")
-    return f"""/* Open Triple Whale — First-Party Attribution & CAPI Pixel (/pixel.js) */
+    return f"""/* Open Attribution — First-Party Attribution & CAPI Pixel (/pixel.js) */
 (function (w, d) {{
   if (w.ftw && w.ftw.__loaded) return;
   var COLLECT_URL = "{base}/api/collect";

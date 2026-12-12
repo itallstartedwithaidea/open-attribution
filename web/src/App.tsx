@@ -26,7 +26,7 @@ import { SummaryView } from "./views/SummaryView";
 type TabId = "summary" | "pnl" | "attribution" | "cohorts" | "capi" | "cogs" | "settings";
 type PresetId = "7d" | "14d" | "30d" | "90d" | "180d" | "mtd" | "custom";
 
-const THEME_STORAGE_KEY = "ftw_theme";
+const THEME_STORAGE_KEY = "oa_theme";
 
 function getInitialDark(): boolean {
   try {
@@ -176,7 +176,7 @@ export default function App() {
             </div>
             <div>
               <div className="text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
-                Open Triple Whale
+                Open Attribution
               </div>
               <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 Profit · MER · CAPI
@@ -401,9 +401,9 @@ export default function App() {
           {tab === "settings" && <SettingsView onMutated={triggerRefresh} />}
         </main>
 
-        {/* Mobile / Compact Footer CTA */}
-        <footer className="md:hidden border-t border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0f0f15] px-4 py-3 flex items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
-          <span>Open Triple Whale · Self-Hosted</span>
+        {/* Global Footer CTA */}
+        <footer className="border-t border-zinc-200 dark:border-white/[0.07] bg-white dark:bg-[#0f0f15] px-4 sm:px-6 py-3 flex items-center justify-between gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+          <span>Open Attribution · Self-Hosted</span>
           <a
             href="https://ai-commerce-community.up.railway.app"
             target="_blank"

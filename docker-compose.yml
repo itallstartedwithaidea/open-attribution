@@ -1,7 +1,7 @@
 services:
-  open-triple-whale:
+  open-attribution:
     build: .
-    container_name: open-triple-whale
+    container_name: open-attribution
     ports:
       - "${PORT:-8102}:8102"
     env_file:

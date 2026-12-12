@@ -1,4 +1,4 @@
-"""Deterministic demo dataset generator for Open Triple Whale.
+"""Deterministic demo dataset generator for Open Attribution.
 
 Generates 180 days of realistic DTC jewelry & clean beauty data ("Aurelia Fine Jewelry & Beauty"):
 - 14 SKUs with realistic unit COGS and retail prices

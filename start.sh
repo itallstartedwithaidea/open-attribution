@@ -77,7 +77,7 @@ if [ ! -f "web/dist/index.html" ]; then
 fi
 
 echo ""
-echo "==> Starting Open Triple Whale (AI Commerce)..."
+echo "==> Starting Open Attribution (AI Commerce)..."
 echo "==> Open http://localhost:${PORT}"
 echo ""
 exec .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port "${PORT}"
