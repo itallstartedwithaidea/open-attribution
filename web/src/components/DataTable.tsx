@@ -110,7 +110,7 @@ export function DataTable<T>({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="h-8 w-44 sm:w-56 rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] pl-8 pr-2.5 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+                  className="h-8 w-44 sm:w-56 rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] pl-8 pr-2.5 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             )}
@@ -163,9 +163,9 @@ export function DataTable<T>({
                       {sortable &&
                         (isSorted ? (
                           sortDir === "asc" ? (
-                            <ArrowUp className="h-3 w-3 text-indigo-400" />
+                            <ArrowUp className="h-3 w-3 text-emerald-400" />
                           ) : (
-                            <ArrowDown className="h-3 w-3 text-indigo-400" />
+                            <ArrowDown className="h-3 w-3 text-emerald-400" />
                           )
                         ) : (
                           <ArrowUpDown className="h-3 w-3 opacity-35" />

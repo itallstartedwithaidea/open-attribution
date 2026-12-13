@@ -18,7 +18,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
   const [snippetTab, setSnippetTab] = useState<"pixel" | "shopify_pixel" | "cart_attrs">("pixel");
 
   // Test event form state
-  const [testEmail, setTestEmail] = useState("vip.customer@aureliabotanics.com");
+  const [testEmail, setTestEmail] = useState("vip.customer@aurellejewelry.example");
   const [testPhone, setTestPhone] = useState("+14155550199");
   const [testValue, setTestValue] = useState("218.50");
   const [testCode, setTestCode] = useState("TEST_DEMO_8102");
@@ -98,7 +98,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
       key: "event_name",
       header: "Event",
       render: (r) => (
-        <span className="inline-flex rounded-md bg-indigo-500/15 px-2 py-0.5 text-[11px] font-semibold text-indigo-400">
+        <span className="inline-flex rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">
           {r.event_name}
         </span>
       ),
@@ -137,7 +137,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
             </span>
           )}
           {r.has_fbc && (
-            <span className="rounded bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-medium text-violet-400">
+            <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400">
               fbc
             </span>
           )}
@@ -226,7 +226,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
                   key={ev}
                   className="rounded-lg border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1 text-xs tabular-nums"
                 >
-                  <span className="font-mono text-indigo-400">{ev}</span>:{" "}
+                  <span className="font-mono text-emerald-400">{ev}</span>:{" "}
                   <strong className="text-zinc-900 dark:text-zinc-50">{fmtNumber(cnt)}</strong>
                 </span>
               ))}
@@ -241,7 +241,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
                 type="button"
                 aria-label="Copy webhook URL"
                 onClick={() => handleCopy("webhook", data?.snippets.webhook_url || "")}
-                className="text-zinc-400 hover:text-indigo-400"
+                className="text-zinc-400 hover:text-emerald-400"
               >
                 {copiedKey === "webhook" ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
               </button>
@@ -256,7 +256,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
         >
           <div>
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-              <Send className="h-4 w-4 text-indigo-400" />
+              <Send className="h-4 w-4 text-emerald-400" />
               Test Server-Side Meta CAPI Purchase Event
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
@@ -272,7 +272,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
                   type="email"
                   value={testEmail}
                   onChange={(e) => setTestEmail(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -283,7 +283,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
                   type="text"
                   value={testPhone}
                   onChange={(e) => setTestPhone(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -295,7 +295,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
                   step="0.01"
                   value={testValue}
                   onChange={(e) => setTestValue(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -306,7 +306,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
                   type="text"
                   value={testCode}
                   onChange={(e) => setTestCode(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs font-mono text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs font-mono text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -323,7 +323,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
             <button
               type="submit"
               disabled={sending}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-4 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-50"
             >
               <Send className="h-3.5 w-3.5" />
               {sending ? "Dispatching..." : "Send Test Purchase Event"}
@@ -375,7 +375,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
       <div className="rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-white dark:bg-[#121218] p-5 shadow-sm dark:shadow-none">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-            <Code2 className="h-4 w-4 text-indigo-400" />
+            <Code2 className="h-4 w-4 text-emerald-400" />
             Storefront & Shopify Customer Events Install Snippets
           </h3>
           <div className="flex flex-wrap items-center gap-2">
@@ -452,7 +452,7 @@ export function CapiView({ refreshTick }: CapiViewProps) {
                 <div className="text-xs font-semibold text-zinc-600 dark:text-zinc-300 mb-1">
                   Request Payload (POST /{"{pixel_id}"}/events)
                 </div>
-                <pre className="overflow-x-auto rounded-lg border border-white/[0.06] bg-[#08080c] p-3.5 text-[11px] text-indigo-300 font-mono">
+                <pre className="overflow-x-auto rounded-lg border border-white/[0.06] bg-[#08080c] p-3.5 text-[11px] text-emerald-300 font-mono">
                   {JSON.stringify(selectedRow.payload, null, 2)}
                 </pre>
               </div>

@@ -22,7 +22,7 @@ interface CohortsViewProps {
   refreshTick: number;
 }
 
-const LINE_COLORS = ["#6366f1", "#10b981", "#f59e0b", "#ec4899", "#06b6d4", "#8b5cf6", "#f43f5e"];
+const LINE_COLORS = ["#0B1220", "#10b981", "#f59e0b", "#ec4899", "#06b6d4", "#425466", "#f43f5e"];
 
 export function CohortsView({ isDark, refreshTick }: CohortsViewProps) {
   const [data, setData] = useState<CohortsResponse | null>(null);
@@ -92,7 +92,7 @@ export function CohortsView({ isDark, refreshTick }: CohortsViewProps) {
         : ratio > 0.72
         ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
         : ratio > 0.58
-        ? "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300"
+        ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
         : "bg-zinc-500/10 text-zinc-700 dark:text-zinc-300";
     return (
       <span className={`inline-block rounded px-2 py-0.5 font-medium ${bg}`}>
@@ -168,7 +168,7 @@ export function CohortsView({ isDark, refreshTick }: CohortsViewProps) {
             r.ltv_cac_ratio >= 3
               ? "text-emerald-500"
               : r.ltv_cac_ratio >= 2
-              ? "text-indigo-400"
+              ? "text-emerald-400"
               : "text-amber-500"
           }`}
         >
@@ -301,7 +301,7 @@ export function CohortsView({ isDark, refreshTick }: CohortsViewProps) {
                 />
                 <Legend wrapperStyle={{ fontSize: "12px" }} />
                 <ReferenceLine y={3} stroke="#10b981" strokeDasharray="4 4" label={{ value: "3.0x Target", fill: "#10b981", fontSize: 10, position: "insideTopRight" }} />
-                <Bar dataKey="ltv_cac_30d" name="30d LTV:CAC" fill="#6366f1" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Bar dataKey="ltv_cac_30d" name="30d LTV:CAC" fill="#0B1220" radius={[4, 4, 0, 0]} maxBarSize={28} />
                 <Bar dataKey="ltv_cac_ratio" name="Cumulative LTV:CAC" fill="#10b981" radius={[4, 4, 0, 0]} maxBarSize={28} />
               </BarChart>
             </ResponsiveContainer>

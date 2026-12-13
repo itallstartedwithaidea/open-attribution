@@ -58,7 +58,7 @@ Then open **`http://localhost:8102`**. Your local DuckDB warehouse persists in `
 
 ## Connecting Live Data
 
-By default, Open Attribution starts in **Demo Mode** with a deterministic 180-day sample DTC dataset (`Aurelia Fine Jewelry & Beauty (Demo)`). To connect your real store and ad accounts, copy `.env.example` to `.env` and fill in your keys — or enter them directly on the **Settings** tab in the UI (secrets are saved locally to `.env` and masked on read) — then click **Run Live Sync**.
+By default, Open Attribution starts in **Demo Mode** with a deterministic 180-day sample DTC dataset (`Aurelle Jewelry (Demo)`). To connect your real store and ad accounts, copy `.env.example` to `.env` and fill in your keys — or enter them directly on the **Settings** tab in the UI (secrets are saved locally to `.env` and masked on read) — then click **Run Live Sync**.
 
 | `.env` Key | Required For | Where to Get It |
 |---|---|---|

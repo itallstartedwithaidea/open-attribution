@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Open Attribution — AI Commerce Analytics</title>
+    <title>Open Attribution — Profit &amp; Attribution Terminal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("ftw_theme");
-          if (saved === "light") {
+          // OmniOS matte charcoal dark is the default; light is opt-in.
+          if (localStorage.getItem("oa_theme_v1") === "light") {
             document.documentElement.classList.remove("dark");
           } else {
             document.documentElement.classList.add("dark");
@@ -23,7 +23,7 @@
       })();
     </script>
   </head>
-  <body class="bg-[#fafafa] text-zinc-900 dark:bg-[#06070c] dark:text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-200">
+  <body class="antialiased bg-[#f8f9fb] text-[#0b1220] dark:bg-[#0d0e11] dark:text-[#e8eaed] selection:bg-[#38bdf8]/25 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

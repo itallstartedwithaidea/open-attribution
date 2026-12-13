@@ -74,7 +74,7 @@ Base URL: `http://localhost:8102` (replace port if `PORT` was overridden).
 - `GET /api/settings` — Integration status and masked `.env` values.
 - `PUT /api/settings` — Save `.env` updates: `{"values": {"SHOPIFY_STORE_DOMAIN": "...", ...}}`.
 - `POST /api/sync?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD` — Run live connectors for all configured sources and rebuild DuckDB SQL models.
-- `POST /api/demo/reset` — Wipe and re-seed the 180-day **Aurelia Fine Jewelry & Beauty (Demo)** dataset.
+- `POST /api/demo/reset` — Wipe and re-seed the 180-day **Aurelle Jewelry (Demo)** dataset.
 
 ---
 

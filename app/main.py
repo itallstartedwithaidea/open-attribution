@@ -540,7 +540,7 @@ class CostSettingsPayload(BaseModel):
 
 class TestCapiEventPayload(BaseModel):
     event_name: str = Field(default="Purchase", min_length=1)
-    email: str = "founder@aureliabotanics.com"
+    email: str = "founder@aurellejewelry.example"
     phone: str = "+14155550199"
     value: float = Field(default=198.00, ge=0, allow_inf_nan=False)
     currency: str = "USD"
@@ -683,6 +683,111 @@ def get_summary(
         "deltas": deltas,
         "daily_trend": trend,
         "channels": channels,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Creative-level profit (real ad creatives x daily spend)
+# ---------------------------------------------------------------------------
+
+_CREATIVE_PACK_PATH = Path(__file__).resolve().parent / "data" / "demo_pack" / "creatives.json"
+
+
+def _creative_pack() -> dict[str, dict[str, Any]]:
+    if not _CREATIVE_PACK_PATH.exists():
+        return {}
+    return {c["id"]: c for c in json.loads(_CREATIVE_PACK_PATH.read_text(encoding="utf-8"))}
+
+
+@app.get("/api/creatives")
+def get_creatives(
+    start_date: date | None = Query(default=None),
+    end_date: date | None = Query(default=None),
+) -> dict[str, Any]:
+    s_dt, e_dt = _resolve_date_range(start_date, end_date, default_days=30)
+    pnl = db.query_one(
+        """
+        SELECT COALESCE(SUM(net_revenue), 0) AS rev, COALESCE(SUM(cogs), 0) AS cogs,
+               COALESCE(SUM(shipping_cost), 0) AS ship, COALESCE(SUM(payment_fees), 0) AS fees
+        FROM daily_pnl WHERE date BETWEEN ? AND ?
+        """,
+        [s_dt, e_dt],
+    ) or {}
+    rev = float(pnl.get("rev") or 0.0)
+    margin = ((rev - float(pnl.get("cogs") or 0) - float(pnl.get("ship") or 0) - float(pnl.get("fees") or 0)) / rev) if rev > 0 else 0.0
+    rows = db.query_all(
+        """
+        SELECT creative_id, channel, SUM(spend) AS spend, SUM(impressions) AS impressions, SUM(clicks) AS clicks,
+               SUM(purchases) AS purchases, SUM(revenue) AS revenue, MIN(spend_date) AS first_day
+        FROM raw_creative_daily WHERE spend_date BETWEEN ? AND ?
+        GROUP BY creative_id, channel
+        """,
+        [s_dt, e_dt],
+    )
+    pack = _creative_pack()
+    items: list[dict[str, Any]] = []
+    for r in rows:
+        meta = pack.get(r["creative_id"], {})
+        spend = float(r["spend"] or 0.0)
+        revenue = float(r["revenue"] or 0.0)
+        purchases = float(r["purchases"] or 0.0)
+        profit = revenue * margin - spend
+        roas = revenue / spend if spend > 0 else 0.0
+        be = 1.0 / margin if margin > 0 else 0.0
+        items.append(
+            {
+                "creative_id": r["creative_id"],
+                "channel": r["channel"],
+                "thumbnail": "/" + meta["thumbnail"] if meta.get("thumbnail") else None,
+                "headline": meta.get("headline", r["creative_id"]),
+                "hook": meta.get("hook_spoken", ""),
+                "format": meta.get("format", ""),
+                "media_type": meta.get("media_type", ""),
+                "duration_s": meta.get("duration_s"),
+                "tags": meta.get("tags", []),
+                "hook_rate_3s": (meta.get("metrics") or {}).get("hook_rate_3s"),
+                "hold_rate_15s": (meta.get("metrics") or {}).get("hold_rate_15s"),
+                "days_running": (meta.get("metrics") or {}).get("days_running"),
+                "spend": round(spend, 2),
+                "impressions": int(r["impressions"] or 0),
+                "clicks": int(r["clicks"] or 0),
+                "ctr": round(100.0 * float(r["clicks"] or 0) / max(1, int(r["impressions"] or 0)), 2),
+                "purchases": round(purchases, 1),
+                "revenue": round(revenue, 2),
+                "roas": round(roas, 2),
+                "cpa": round(spend / purchases, 2) if purchases > 0 else None,
+                "profit": round(profit, 2),
+                "verdict": "scale" if roas >= be * 1.25 else ("hold" if roas >= be else "cut"),
+            }
+        )
+    items.sort(key=lambda x: -x["profit"])
+    daily = db.query_all(
+        """
+        SELECT spend_date AS date, SUM(spend) AS spend, SUM(revenue) AS revenue
+        FROM raw_creative_daily WHERE spend_date BETWEEN ? AND ? GROUP BY spend_date ORDER BY spend_date
+        """,
+        [s_dt, e_dt],
+    )
+    daily = [
+        {"date": d["date"].isoformat() if isinstance(d["date"], date) else d["date"], "spend": round(float(d["spend"]), 2), "revenue": round(float(d["revenue"]), 2), "profit": round(float(d["revenue"]) * margin - float(d["spend"]), 2)}
+        for d in daily
+    ]
+    tot_spend = sum(i["spend"] for i in items)
+    tot_rev = sum(i["revenue"] for i in items)
+    return {
+        "date_range": {"start_date": s_dt.isoformat(), "end_date": e_dt.isoformat()},
+        "variable_margin": round(margin, 4),
+        "breakeven_roas": round(1.0 / margin, 2) if margin > 0 else None,
+        "totals": {
+            "creatives": len(items),
+            "spend": round(tot_spend, 2),
+            "revenue": round(tot_rev, 2),
+            "roas": round(tot_rev / tot_spend, 2) if tot_spend > 0 else 0.0,
+            "profit": round(sum(i["profit"] for i in items), 2),
+            "purchases": round(sum(i["purchases"] for i in items), 1),
+        },
+        "items": items,
+        "daily": daily,
     }
 
 
@@ -1305,7 +1410,7 @@ def send_test_capi_event(payload: TestCapiEventPayload) -> dict[str, Any]:
     capi_payload = build_capi_payload(
         event_name=payload.event_name,
         event_id=event_id,
-        event_source_url="https://aureliabotanics.com/checkout/thank_you",
+        event_source_url="https://aurellejewelry.example/checkout/thank_you",
         email=payload.email,
         phone=payload.phone,
         fbp=payload.fbp,

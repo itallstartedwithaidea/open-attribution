@@ -132,7 +132,7 @@ export function SettingsView({ onMutated }: SettingsViewProps) {
       <div className="rounded-xl border border-zinc-200 dark:border-white/[0.08] bg-white dark:bg-[#121218] p-5 shadow-sm dark:shadow-none flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-            <Database className="h-4 w-4 text-indigo-400" />
+            <Database className="h-4 w-4 text-emerald-400" />
             Data Warehouse & Live Connector Controls
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
@@ -147,7 +147,7 @@ export function SettingsView({ onMutated }: SettingsViewProps) {
             type="button"
             onClick={handleSync}
             disabled={syncing}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-white transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`} />
             {syncing ? "Syncing..." : "Run Live Sync"}
@@ -201,7 +201,7 @@ export function SettingsView({ onMutated }: SettingsViewProps) {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-                      <KeyRound className="h-4 w-4 text-indigo-400" />
+                      <KeyRound className="h-4 w-4 text-emerald-400" />
                       {integ.name}
                     </h4>
                     <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
@@ -243,7 +243,7 @@ export function SettingsView({ onMutated }: SettingsViewProps) {
                           setDrafts((d) => ({ ...d, [field.key]: e.target.value }))
                         }
                         placeholder={field.placeholder}
-                        className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs font-mono text-zinc-900 dark:text-zinc-50 placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-indigo-500 focus:outline-none"
+                        className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-1.5 text-xs font-mono text-zinc-900 dark:text-zinc-50 placeholder-zinc-400 dark:placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
                       />
                     </div>
                   ))}
@@ -257,7 +257,7 @@ export function SettingsView({ onMutated }: SettingsViewProps) {
                     onClick={() =>
                       setOpenGuides((g) => ({ ...g, [integ.id]: !g[integ.id] }))
                     }
-                    className="inline-flex items-center gap-1 text-xs font-medium text-indigo-500 hover:text-indigo-400"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-emerald-500 hover:text-emerald-400"
                   >
                     How to get these keys
                     {isGuideOpen ? (
@@ -270,7 +270,7 @@ export function SettingsView({ onMutated }: SettingsViewProps) {
                     type="button"
                     disabled={saving}
                     onClick={() => handleSave(integ.fields.map((f) => f.key))}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-indigo-600 hover:bg-zinc-800 dark:hover:bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-emerald-600 hover:bg-zinc-800 dark:hover:bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
                   >
                     <Save className="h-3.5 w-3.5" /> Save to .env
                   </button>

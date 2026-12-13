@@ -100,6 +100,18 @@ CREATE TABLE IF NOT EXISTS raw_ad_spend_daily (
     PRIMARY KEY (spend_date, channel, campaign_id)
 );
 
+CREATE TABLE IF NOT EXISTS raw_creative_daily (
+    spend_date DATE NOT NULL,
+    creative_id VARCHAR NOT NULL,
+    channel VARCHAR NOT NULL,
+    spend DOUBLE NOT NULL DEFAULT 0.0,
+    impressions BIGINT NOT NULL DEFAULT 0,
+    clicks BIGINT NOT NULL DEFAULT 0,
+    purchases DOUBLE NOT NULL DEFAULT 0.0,
+    revenue DOUBLE NOT NULL DEFAULT 0.0,
+    PRIMARY KEY (spend_date, creative_id, channel)
+);
+
 CREATE TABLE IF NOT EXISTS pixel_events (
     event_id VARCHAR PRIMARY KEY,
     event_name VARCHAR NOT NULL,

@@ -2,65 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Open Attribution — OmniOS Matte Charcoal + Electric Cyan & Emerald
+  Flat matte charcoal (#0d0e11), crisp #14161b cards, 1px #22252d borders,
+  electric cyan (#38bdf8) primary actions, emerald (#22c55e) profit signals.
+  Zero gradients, zero purple glows.
+*/
 @layer base {
   html {
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    color-scheme: light;
-  }
-
-  html.dark {
     color-scheme: dark;
   }
-
+  html:not(.dark) {
+    color-scheme: light;
+  }
   body {
-    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01", "ss03";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 200ms ease, color 200ms ease;
+    background-color: #f8f9fb;
+    color: #0b1220;
   }
-
   html.dark body {
-    background-color: #06070c;
-    background-image: radial-gradient(
-      ellipse 80% 40% at 50% -10%,
-      rgba(124, 92, 255, 0.12),
-      transparent
-    );
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-color: #0d0e11;
+    color: #e8eaed;
   }
-
   .tabular-nums,
   table td,
   table th {
     font-variant-numeric: tabular-nums;
   }
+  ::selection {
+    background: rgba(56, 189, 248, 0.24);
+  }
 }
 
-/* AI Commerce Obsidian Pro — glassmorphic card polish */
-.dark .obsidian-card,
-.dark [class*="rounded-xl"][class*="border"],
-.dark [class*="rounded-2xl"][class*="border"] {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 24px -12px rgba(0, 0, 0, 0.65);
-  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+@layer components {
+  .paper {
+    @apply rounded-xl border border-[#e5e7eb] bg-white shadow-card dark:border-[#22252d] dark:bg-[#14161b] dark:shadow-none;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-[#6b7280] dark:text-[#7c8497];
+  }
+  .display-num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    font-feature-settings: "tnum", "cv11", "ss01";
+  }
+  .cell-profit {
+    @apply bg-[#22c55e]/[0.08] text-[#22c55e];
+  }
+  .cell-loss {
+    @apply bg-[#ef4444]/[0.08] text-[#f87171];
+  }
 }
 
-/* Sleek Obsidian Pro scrollbars */
+/* Harmonize secondary views into the flat matte OmniOS surface system */
+html.dark [class*="rounded-xl"][class*="border-zinc-800"],
+html.dark [class*="rounded-2xl"][class*="border-zinc-800"],
+html.dark [class*="rounded-xl"][class*="border-white/"],
+html.dark [class*="rounded-2xl"][class*="border-white/"] {
+  border-color: #22252d;
+  box-shadow: none;
+}
+
+html.dark .dark\:bg-\[\#12151C\],
+html.dark .dark\:bg-zinc-900 {
+  background-color: #14161b;
+}
+
+html:not(.dark) [class*="rounded-xl"][class*="border-zinc-200"] {
+  border-color: #e5e7eb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 122, 0.28);
+  background: rgba(11, 18, 32, 0.14);
   border-radius: 9999px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: #22252d;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(124, 92, 255, 0.45);
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
 }

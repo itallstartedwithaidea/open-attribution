@@ -26,7 +26,7 @@ export function KpiCard({
   const accentBorder = {
     default: "border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/[0.14]",
     emerald: "border-emerald-500/30 dark:border-emerald-500/25 hover:border-emerald-500/45",
-    indigo: "border-indigo-500/35 dark:border-indigo-500/30 hover:border-indigo-500/50",
+    indigo: "border-emerald-500/35 dark:border-emerald-500/30 hover:border-emerald-500/50",
     amber: "border-amber-500/30 dark:border-amber-500/25 hover:border-amber-500/45",
     rose: "border-rose-500/30 dark:border-rose-500/25 hover:border-rose-500/45",
   }[accent];

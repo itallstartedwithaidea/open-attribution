@@ -45,13 +45,13 @@ const MODEL_LABELS: Record<AttributionModel, { label: string; desc: string }> = 
 };
 
 const CHANNEL_BADGE: Record<string, string> = {
-  meta: "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
+  meta: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
   google: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
   tiktok: "bg-pink-500/15 text-pink-400 border-pink-500/30",
   email: "bg-amber-500/15 text-amber-400 border-amber-500/30",
   organic: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
   direct: "bg-zinc-500/15 text-zinc-400 border-zinc-500/30",
-  referral: "bg-violet-500/15 text-violet-400 border-violet-500/30",
+  referral: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
 };
 
 export function AttributionView({
@@ -158,7 +158,7 @@ export function AttributionView({
       sortValue: (r) => r.attributed_roas ?? -1,
       render: (r) =>
         r.attributed_roas !== null ? (
-          <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+          <span className="font-semibold text-emerald-600 dark:text-emerald-400">
             {fmtRatio(r.attributed_roas)}
           </span>
         ) : (
@@ -252,7 +252,7 @@ export function AttributionView({
                 onClick={() => setModel(m)}
                 className={`rounded-lg border px-3 py-2 text-left transition-all ${
                   model === m
-                    ? "border-indigo-500/70 bg-indigo-500/10 text-zinc-900 dark:text-zinc-50"
+                    ? "border-emerald-500/70 bg-emerald-500/10 text-zinc-900 dark:text-zinc-50"
                     : "border-zinc-200 dark:border-white/[0.07] hover:border-zinc-300 dark:hover:border-white/[0.15] text-zinc-600 dark:text-zinc-300"
                 }`}
               >
@@ -298,7 +298,7 @@ export function AttributionView({
             <div className="flex items-center gap-4 text-xs tabular-nums">
               <span className="text-zinc-500 dark:text-zinc-400">
                 Blended Attr. ROAS:{" "}
-                <strong className="text-indigo-500">{fmtRatio(totals.blended_attributed_roas)}</strong>
+                <strong className="text-emerald-500">{fmtRatio(totals.blended_attributed_roas)}</strong>
               </span>
               <span className="text-zinc-500 dark:text-zinc-400">
                 Platform Claimed:{" "}
@@ -336,7 +336,7 @@ export function AttributionView({
                 <Legend wrapperStyle={{ fontSize: "12px" }} />
                 <Bar
                   dataKey="First-Party Attributed ROAS"
-                  fill="#6366f1"
+                  fill="#0B1220"
                   radius={[4, 4, 0, 0]}
                   maxBarSize={42}
                 />

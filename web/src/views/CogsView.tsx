@@ -226,7 +226,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
     {
       key: "sku",
       header: "SKU",
-      render: (r) => <span className="font-mono font-semibold text-indigo-400">{r.sku}</span>,
+      render: (r) => <span className="font-mono font-semibold text-emerald-400">{r.sku}</span>,
     },
     {
       key: "product_title",
@@ -250,14 +250,14 @@ export function CogsView({ onMutated }: CogsViewProps) {
             step="0.01"
             value={skuDrafts[r.sku] ?? String(r.unit_cogs)}
             onChange={(e) => setSkuDrafts((d) => ({ ...d, [r.sku]: e.target.value }))}
-            className="w-20 rounded border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2 py-1 text-right text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+            className="w-20 rounded border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2 py-1 text-right text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={() => handleSaveSku(r.sku)}
             title="Save COGS"
             aria-label={`Save COGS for ${r.sku}`}
-            className="rounded bg-indigo-600 hover:bg-indigo-500 p-1 text-white"
+            className="rounded bg-emerald-600 hover:bg-emerald-500 p-1 text-white"
           >
             <Save className="h-3 w-3" />
           </button>
@@ -394,7 +394,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-white transition-colors"
           >
             <Save className="h-3.5 w-3.5" />
             Save & Recompute
@@ -411,7 +411,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
               step="0.1"
               value={defaultCogsPct}
               onChange={(e) => setDefaultCogsPct(e.target.value)}
-              className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-2 text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-2 text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
             />
           </div>
           <div>
@@ -423,7 +423,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
               step="0.05"
               value={paymentFeePct}
               onChange={(e) => setPaymentFeePct(e.target.value)}
-              className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-2 text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-2 text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
             />
           </div>
           <div>
@@ -435,7 +435,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
               step="0.01"
               value={paymentFeeFixed}
               onChange={(e) => setPaymentFeeFixed(e.target.value)}
-              className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-2 text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-2 text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
             />
           </div>
           <div>
@@ -447,7 +447,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
               step="0.10"
               value={shippingCost}
               onChange={(e) => setShippingCost(e.target.value)}
-              className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-2 text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-3 py-2 text-xs tabular-nums text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
             />
           </div>
         </div>
@@ -487,7 +487,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
             placeholder="AUR-RING-03"
             value={newSku}
             onChange={(e) => setNewSku(e.target.value)}
-            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
           />
         </div>
         <div className="w-full sm:flex-1 sm:min-w-[180px]">
@@ -497,7 +497,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
             placeholder="18k Gold Stack Ring"
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
-            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
           />
         </div>
         <div className="w-[calc(50%-0.375rem)] sm:w-28">
@@ -509,7 +509,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
             placeholder="24.00"
             value={newUnitCogs}
             onChange={(e) => setNewUnitCogs(e.target.value)}
-            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
           />
         </div>
         <div className="w-[calc(50%-0.375rem)] sm:w-28">
@@ -521,12 +521,12 @@ export function CogsView({ onMutated }: CogsViewProps) {
             placeholder="110.00"
             value={newRetail}
             onChange={(e) => setNewRetail(e.target.value)}
-            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
           />
         </div>
         <button
           type="submit"
-          className="inline-flex h-8 items-center gap-1 rounded-lg bg-zinc-900 dark:bg-indigo-600 hover:bg-zinc-800 dark:hover:bg-indigo-500 px-3 text-xs font-semibold text-white"
+          className="inline-flex h-8 items-center gap-1 rounded-lg bg-zinc-900 dark:bg-emerald-600 hover:bg-zinc-800 dark:hover:bg-emerald-500 px-3 text-xs font-semibold text-white"
         >
           <Plus className="h-3.5 w-3.5" /> Add SKU
         </button>
@@ -557,7 +557,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
             placeholder="e.g. Retention Agency Retainer"
             value={fcName}
             onChange={(e) => setFcName(e.target.value)}
-            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
           />
         </div>
         <div className="w-[calc(50%-0.375rem)] sm:w-36">
@@ -565,7 +565,7 @@ export function CogsView({ onMutated }: CogsViewProps) {
           <select
             value={fcCat}
             onChange={(e) => setFcCat(e.target.value)}
-            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
           >
             <option value="Payroll">Payroll</option>
             <option value="Creative">Creative</option>
@@ -584,12 +584,12 @@ export function CogsView({ onMutated }: CogsViewProps) {
             placeholder="4500"
             value={fcAmt}
             onChange={(e) => setFcAmt(e.target.value)}
-            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-200 dark:border-white/[0.1] bg-zinc-50 dark:bg-[#0b0b0f] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-zinc-50 focus:border-emerald-500 focus:outline-none"
           />
         </div>
         <button
           type="submit"
-          className="inline-flex h-8 items-center gap-1 rounded-lg bg-zinc-900 dark:bg-indigo-600 hover:bg-zinc-800 dark:hover:bg-indigo-500 px-3 text-xs font-semibold text-white"
+          className="inline-flex h-8 items-center gap-1 rounded-lg bg-zinc-900 dark:bg-emerald-600 hover:bg-zinc-800 dark:hover:bg-emerald-500 px-3 text-xs font-semibold text-white"
         >
           <Plus className="h-3.5 w-3.5" /> Add Fixed Cost
         </button>

@@ -1,6 +1,6 @@
 """Deterministic demo dataset generator for Open Attribution.
 
-Generates 180 days of realistic DTC jewelry & clean beauty data ("Aurelia Fine Jewelry & Beauty"):
+Generates 180 days of realistic DTC jewelry & clean beauty data ("Aurelle Jewelry"):
 - 14 SKUs with realistic unit COGS and retail prices
 - Multi-item Shopify orders with new & repeat customer cohort trajectories (30/60/90/180d LTV)
 - Meta, Google Ads, and TikTok daily campaign spend & platform-reported conversions
@@ -70,6 +70,56 @@ FIXED_COSTS_SEED: list[tuple[str, str, str, float]] = [
 ]
 
 
+_ROAS_SPREAD = [1.05, 0.95, 0.85, 0.7, 0.55, 0.45, 0.9, 1.1, 0.62, 0.8, 0.5, 1.0, 0.74, 0.4, 0.92, 0.6, 0.84]
+PACK_PATH = Path(__file__).resolve().parent / "data" / "demo_pack" / "creatives.json"
+
+
+def _build_creative_rows(spend_rows: list[tuple[Any, ...]], first_day: date, last_day: date) -> list[tuple[Any, ...]]:
+    """Split each day's Meta/TikTok campaign spend across the real demo creatives (deterministic)."""
+    if not PACK_PATH.exists():
+        return []
+    pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+    crng = random.Random(20261212)
+    total_days = (last_day - first_day).days + 1
+    items = []
+    for i, c in enumerate(pack):
+        m = c["metrics"]
+        age = min(total_days - 1, int(m["days_running"] * 1.6) + 25)
+        items.append(
+            {
+                "id": c["id"],
+                "channel": "tiktok" if i % 3 == 2 else "meta",
+                "start": last_day - timedelta(days=age),
+                "weight": float(m["spend_30d"]) ** 0.8,
+                "roas": float(m["roas"]) * 0.82 * _ROAS_SPREAD[i % len(_ROAS_SPREAD)],
+                "cpm": float(m["cpm"]),
+                "ctr": float(m["ctr"]) / 100.0,
+            }
+        )
+    pools: dict[tuple[date, str], float] = {}
+    for r in spend_rows:
+        if r[1] in ("meta", "tiktok"):
+            pools[(r[0], r[1])] = pools.get((r[0], r[1]), 0.0) + float(r[4])
+    rows: list[tuple[Any, ...]] = []
+    for (day, channel), pool in sorted(pools.items()):
+        active = [c for c in items if c["channel"] == channel and day >= c["start"]]
+        if not active:
+            continue
+        share = 0.84 if channel == "meta" else 0.72
+        weights = [c["weight"] * crng.uniform(0.7, 1.3) for c in active]
+        tot = sum(weights)
+        for c, w in zip(active, weights):
+            spend = round(pool * share * w / tot, 2)
+            if spend < 1:
+                continue
+            impressions = max(50, int(spend / c["cpm"] * 1000))
+            clicks = max(1, int(impressions * c["ctr"] * crng.uniform(0.85, 1.15)))
+            revenue = round(spend * c["roas"] * crng.uniform(0.72, 1.28), 2)
+            rows.append((day, c["id"], channel, spend, impressions, clicks, round(revenue / 118.0, 2), revenue))
+    return rows
+
+
+
 def _bulk_load(conn: Any, table: str, columns: list[str], rows: list[tuple[Any, ...]], tmpdir: Path) -> None:
     if not rows:
         return
@@ -115,6 +165,7 @@ def seed_demo_data(
             "raw_order_items",
             "raw_orders",
             "raw_ad_spend_daily",
+            "raw_creative_daily",
             "pixel_events",
             "capi_outbox",
             "sku_cogs",
@@ -354,7 +405,7 @@ def seed_demo_data(
                         sess_id,
                         cid if not is_new else None,
                         None,
-                        f"https://aureliabotanics.com/products/{order_sku_ids[0].lower()}",
+                        f"https://aurellejewelry.example/products/{order_sku_ids[0].lower()}",
                         "https://www.instagram.com/" if t_ch == "meta" else ("https://www.google.com/" if t_ch in ("google", "organic") else ""),
                         utm_src,
                         utm_med,
@@ -385,7 +436,7 @@ def seed_demo_data(
                             sess_id,
                             cid,
                             order_id,
-                            "https://aureliabotanics.com/checkout/thank_you",
+                            "https://aurellejewelry.example/checkout/thank_you",
                             "",
                             utm_src,
                             utm_med,
@@ -465,7 +516,7 @@ def seed_demo_data(
                             "event_time": int(created_at.replace(tzinfo=timezone.utc).timestamp()),
                             "event_id": order_event_id,
                             "action_source": "website",
-                            "event_source_url": "https://aureliabotanics.com/checkout/thank_you",
+                            "event_source_url": "https://aurellejewelry.example/checkout/thank_you",
                             "user_data": {
                                 "em": [email_hash],
                                 "ph": [_sha256(f"+1415555{rng.randint(1000, 9999)}")],
@@ -530,10 +581,19 @@ def seed_demo_data(
                 )
             )
 
+    creative_rows = _build_creative_rows(spend_rows, first_day, last_day)
+
     # Bulk insert into DuckDB via native CSV COPY (100x faster than Python executemany)
     with tempfile.TemporaryDirectory() as tmp:
         tmpdir = Path(tmp)
         with target_db.connection() as conn:
+            _bulk_load(
+                conn,
+                "raw_creative_daily",
+                ["spend_date", "creative_id", "channel", "spend", "impressions", "clicks", "purchases", "revenue"],
+                creative_rows,
+                tmpdir,
+            )
             _bulk_load(
                 conn,
                 "raw_orders",
@@ -591,7 +651,7 @@ def seed_demo_data(
             )
 
     target_db.set_meta("data_mode", "demo")
-    target_db.set_meta("brand_name", "Aurelia Fine Jewelry & Beauty (Demo)")
+    target_db.set_meta("brand_name", "Aurelle Jewelry (Demo)")
     target_db.set_meta("seeded_at", datetime.now(timezone.utc).isoformat())
 
     model_results = run_sql_models(database=target_db)
@@ -603,6 +663,7 @@ def seed_demo_data(
         "orders": len(order_rows),
         "order_items": len(item_rows),
         "ad_spend_rows": len(spend_rows),
+        "creative_rows": len(creative_rows),
         "pixel_events": len(pixel_rows),
         "capi_outbox": len(capi_rows),
         "models_run": len(model_results),

@@ -472,3 +472,23 @@ def test_organic_channel_not_misclassified_as_google_paid(client: TestClient) ->
     assert "organic" in channels
     assert channels["organic"] > 0
 
+
+
+def test_creative_profit_breakdown(client: TestClient) -> None:
+    health = client.get("/api/health").json()
+    end = health["date_bounds"]["max_date"]
+    resp = client.get("/api/creatives", params={"start_date": end, "end_date": end})
+    assert resp.status_code == 200
+    one_day = resp.json()
+    resp = client.get("/api/creatives")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["totals"]["creatives"] >= 10
+    assert body["totals"]["spend"] > one_day["totals"]["spend"] > 0
+    assert len(body["daily"]) >= 25
+    first = body["items"][0]
+    assert first["thumbnail"].startswith("/creatives/cr-")
+    assert first["profit"] >= body["items"][-1]["profit"]
+    assert {i["verdict"] for i in body["items"]} <= {"scale", "hold", "cut"}
+    # Creative spend must reconcile below total channel spend (Meta + TikTok only)
+    assert body["totals"]["spend"] <= client.get("/api/summary").json()["kpis"]["total_ad_spend"]
