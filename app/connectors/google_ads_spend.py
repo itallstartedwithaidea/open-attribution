@@ -1,7 +1,7 @@
 """Google Ads REST API daily campaign spend connector (dlt-compatible).
 
 Exchanges OAuth2 refresh token for an access token and executes a GAQL query
-against googleads.googleapis.com/v18/customers/{customer_id}/googleAds:searchStream.
+against googleads.googleapis.com/v26/customers/{customer_id}/googleAds:searchStream.
 Only executes when Google Ads credentials are configured.
 """
 
@@ -16,7 +16,7 @@ import httpx
 from app.config import settings
 
 GOOGLE_OAUTH_TOKEN_URL = "https://oauth2.googleapis.com/token"
-GOOGLE_ADS_API_VERSION = "v18"
+GOOGLE_ADS_API_VERSION = "v26"
 
 
 def _fetch_oauth_access_token(client: httpx.Client) -> str:
